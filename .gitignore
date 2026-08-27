@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/.env
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.env
+*.local
+
+# Vercel
+.vercel/
+
+# OS / editor
+.DS_Store

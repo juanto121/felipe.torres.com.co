@@ -1,0 +1,502 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — derived from uidesign/portfolio-art-dark.png
+   Light page, dark rounded tiles, bright-blue accent, light-grey contact panel.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #fcfcfc;
+  --text: #121212;
+  --muted: #8a8a8a;
+  --tile: #1e1e1e;
+  --tile-text: #ffffff;
+  --accent: #1da6f2;
+  --accent-text: #ffffff;
+  --panel: #ececec;
+  --hairline: #e4e4e4;
+
+  --radius: 18px;
+  --radius-lg: 28px;
+  --gap: 20px;
+  --maxw: 1180px;
+
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Layout shell — mobile-first
+--------------------------------------------------------------------------- */
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  /* Contain the hero's decorative blob so it never widens the viewport. */
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero
+--------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero__title {
+  font-size: clamp(1.9rem, 5vw + 1rem, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  margin-bottom: 20px;
+}
+
+.hero__intro {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.6rem, 1.25rem);
+  max-width: 46ch;
+  overflow-wrap: break-word;
+}
+
+.hero__intro strong {
+  font-weight: 700;
+}
+
+.hero__portrait {
+  position: relative;
+  align-self: flex-start;
+  width: min(300px, 76%);
+  max-width: 100%;
+}
+
+.hero__portrait img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 12px;
+  height: 269px;
+}
+
+/* ---------------------------------------------------------------------------
+   Bento grid of tiles
+--------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  aspect-ratio: 1 / 1;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--tile);
+  color: var(--tile-text);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+.tile:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.tile--placeholder {
+  cursor: default;
+}
+
+.tile--placeholder:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.tile__label {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.tile--headline .tile__label {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.tile__label--tl {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  text-align: left;
+}
+
+.tile__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tile__glyph {
+  position: relative;
+  z-index: 2;
+  width: 44%;
+  height: 44%;
+  object-fit: contain;
+}
+
+.tile__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.tile__pattern {
+  position: absolute;
+  inset: 44px 14px 14px;
+  z-index: 1;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: currentColor;
+  opacity: 0.14;
+  overflow: hidden;
+  word-break: break-word;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Contact panel
+--------------------------------------------------------------------------- */
+.contact {
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.contact__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact__blurb {
+  margin: 0;
+  max-width: 42ch;
+  color: #333;
+}
+
+.contact__secret {
+  color:#dedede
+}
+
+.chat {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+}
+
+.chat__intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat__avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chat__prompt {
+  flex: 1;
+  margin: 0;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 16px;
+}
+
+.chat__form {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+}
+
+.chat__row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat__input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--text);
+  padding: 10px 4px;
+  min-height: 44px;
+}
+
+.chat__input:focus {
+  outline: none;
+}
+
+.chat__send {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.chat__send:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.chat__status {
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.chat__status--sent {
+  color: #1f7a3d;
+}
+
+.chat__status--error {
+  color: #b3261e;
+}
+
+/* ---------------------------------------------------------------------------
+   Companies + footer
+--------------------------------------------------------------------------- */
+.companies__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.companies__row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 44px;
+}
+
+.company {
+  position: relative;
+}
+
+.company__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 96px;
+  transition: opacity 0.15s ease;
+}
+
+.company__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* For light/white logos that need contrast against the page. */
+.company__link--chip {
+  background: #8a8a8a;
+  border-radius: 16px;
+  padding: 14px 22px;
+}
+
+.company__link--chip .company__logo {
+  opacity: 1;
+}
+
+.company__logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition:
+    filter 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.company__link:hover .company__logo,
+.company__link:focus-visible .company__logo {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.company__tip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-4px);
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 10px 12px;
+  background: var(--tile);
+  color: var(--tile-text);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: left;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  z-index: 5;
+}
+
+.company:hover .company__tip,
+.company__link:focus-visible + .company__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company__link,
+  .company__tip {
+    transition: none;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Breakpoints
+--------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 48px 32px 72px;
+    gap: 64px;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .hero__portrait {
+    flex: 0 0 auto;
+    width: 300px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}
