@@ -5,12 +5,10 @@ on:
     branches: [main]
     paths:
       - "frontend/**"
-      - "vercel.json"
       - ".github/workflows/deploy-frontend.yml"
   pull_request:
     paths:
       - "frontend/**"
-      - "vercel.json"
       - ".github/workflows/deploy-frontend.yml"
 
 # One in-flight deploy per ref; newer pushes cancel older runs.
